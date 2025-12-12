@@ -74,11 +74,27 @@ local function checkMachineDone()
     local working
     local mining
     
-    if miner.hasWork() ~= true then
-        print("激光陨星采矿场意外关闭，请检查供电")
-        print("检查无误后，按回车键重新启动")
-        io.read()
+-- 判断是否真正“意外关闭”
+local function isMinerEmergencyStop()
+    local energy = miner.getEnergyStored()
+    local maxEnergy = miner.getEnergyCapacity()
+
+    -- 如果机器完全没电 → 说明是“真的关闭”
+    if energy == 0 then
+        return true
     end
+
+    -- 如果机器没有工作但是能量正常 → 正常情况，不算意外
+    return false
+end
+
+
+if isMinerEmergencyStop() then
+    print("激光陨星采矿场意外关闭（未供电），请检查电力系统")
+    print("检查无误后按回车继续")
+    io.read()
+end
+
 
     currentprogress_pre = miner.getWorkProgress()
     os.sleep(0.1)
