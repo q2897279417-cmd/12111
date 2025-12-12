@@ -4,12 +4,12 @@ local sides = require("sides")
 local thread = require("thread")
 local event = require("event")
 
-local orbTranserAddress = "" -- 填写宝珠对应的转运器地址
+local orbTranserAddress = "f69b801c-71a5-458c-8cf1-c4e6bb424159" -- 填写宝珠对应的转运器地址
 local sideOrb = sides.up    -- 用于获取气血宝珠对应的转运器方向
 
-local chestTranserAddress = "" -- 填写坠星输入箱子对应的转运器地址
-local chestSideInput = sides.up      -- 填写坠星输入箱子的方向
-local chestSideOutput = sides.west   -- 填写坠星输出箱子(末影箱)的方向
+local chestTranserAddress = "16ffee5b-0fcf-43a8-a6a5-5c33e20bd925" -- 填写坠星输入箱子对应的转运器地址
+local chestSideInput = sides.west      -- 填写坠星输入箱子的方向
+local chestSideOutput = sides.east   -- 填写坠星输出箱子(末影箱)的方向
 local rsSideRitual = sides.west      -- 激活仪式的红石信号方向
 
 local bloodOrbTranser       -- 存放气血宝珠的转运器对象
